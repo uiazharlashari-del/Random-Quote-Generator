@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator</title>
+    <style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body{
+    background-image: url('https://th-thumbnailer.cdn-si-edu.com/hAPEqZoqLwBR86wseSJqqUotYFA=/1026x684/filters:no_upscale()/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer/17/fe/17fe402e-ffbe-4879-b2f9-3684ca6fee6b/h6jf46.jpg');
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 10px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    gap: 20px;
+}
+
+/* MAIN BOX */
+.Quote-box{
+    background: #fff;
+    width: 800px;
+    max-width: 90%;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.Quote-box h2{
+    font-size: 32px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.Quote-box h2::after{
+    content:'';
+    width:75px;
+    height:3px;
+    background: rgb(23,124,229);
+    position:absolute;
+    bottom: -10px;
+    left:50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+}
+
+/* QUOTE TEXT */
+blockquote{
+    font-size: 24px;
+    min-height: 120px;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.quote-text{
+    display: inline-block;
+    text-align: center;
+    font-size: 26px;
+    line-height: 1.5;
+    max-width: 90%;
+}
+.quote-text::before{
+    content: "“";
+    font-size: 32px;
+    color: rgb(23,124,229);
+    margin-right: 5px;
+}
+
+.quote-text::after{
+    content: "”";
+    font-size: 32px;
+    color: rgb(23,124,229);
+    margin-left: 5px;
+}
+
+/* AUTHOR */
+#author{
+    display: block;
+    margin-top: 10px;
+    text-align: right;
+    font-size: 16px;
+    color: #333;
+    position: relative;
+}
+
+#author::before{
+    content: "-";
+    position: absolute;
+    left: -10px;
+}
+
+/* BUTTONS */
+.button-container{
+    width: 100%;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.Quote-box button{
+    background: rgb(23,124,229);
+    color: #fff;
+    border-radius: 25px;
+    border: none;
+    width: 150px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.Quote-box button:hover{
+    background: #0b0b0b;
+}
+
+/* FAVORITES */
+.favorites-box{
+    width: 800px;
+    max-width: 90%;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.favorites-box h3{
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.favorite-item{
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+.favorite-item:last-child{
+    border-bottom: none;
+}
+
+.favorite-item p{
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+/* FADE EFFECT */
+#text {
+    transition: opacity 0.5s ease;
+    display: inline-block;
+}
+
+.fade-out {
+    opacity: 0;
+}
+.Quote-box button:nth-child(0){
+    background: transparent;
+}
+@media (max-width: 600px){
+    .Quote-box{
+        padding: 20px;
+    }
+    .Quote-box h2{
+        font-size: 24px;
+    }
+    .quote-text{
+        font-size: 18px;
+    }
+    #author{
+        font-size: 14px;
+    }
+    .Quote-box button{
+        width: 120px;
+        height: 40px;
+        font-size: 13px;
+    }
+}
+</style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+
+<body>
+
+<div class="Quote-box">
+    <h2>Quote of the Day</h2>
+
+    <blockquote>
+    <p id="text" class="quote-text">Loading...</p>
+</blockquote>
+
+    <span id="author"></span>
+
+    <div class="button-container">
+        <button class="new-btn" onclick="generateQuote()">New Quote</button>
+
+        <button id="copy-btn" class="btn-secondary" onclick="copyToClipboard()">
+            <i class="fa-solid fa-copy"></i> Copy
+        </button>
+
+        <button class="share-btn" onclick="shareOnTwitter()">
+            Tweet on <i class="fa-brands fa-x-twitter"></i>
+        </button>
+
+        <button id="favorite-btn" class="btn-secondary" onclick="toggleFavorite()">
+            <i class="fa-regular fa-heart"></i> Favorite
+        </button>
+    </div>
+</div>
+
+<div class="favorites-box">
+    <h3>Favorite Quotes</h3>
+    <div id="favorites-list"></div>
+</div>
+
+<script>
+const quotes = [
+    { 
+        quote: "Nothing hurts a good soul and a kind heart more than to live amongst people who cannot understand it",
+         author: "Hazrat Ali Ibn Abu-Talib A.S" },
+    {
+         quote: "I'm not upset that you lied to me, I'm upset that from now on I can't believe you.",
+          author: "Friedrich Nietzsche." },
+    { 
+        quote: "Life consists of two days, one for you one against you. So when it's for you don't be proud or reckless, and when it's against you be patient, for both days are test for you..",
+       author: "Hazrat Ali Ibn Abu-Talib A.S" },
+    { 
+        quote: "When the world pushes you to your knees, you're in the perfect position to pray", 
+        author: "Hazrat Ali Ibn Abu-Talib A.S" },
+    {
+         quote: "Woman is a delicate creature with strong emotions who has been created by the Almighty God to shoulder responsibility for educating society and moving toward perfection. God created woman as symbol of His own beauty and to give solace to her partner and her family.",
+          author: "Hazrat Ali Ibn Abu-Talib A.S" },
+    { 
+        quote: "A brother is like gold and a friend is like diamond. If gold cracks you can melt it and make it just like it was before. If a diamond cracks, it can never be like it was before.",
+         author: "Hazrat Ali Ibn Abu-Talib A.S" },
+    { 
+        quote: "How strange is man that when he is afraid of something he runs away from it, but when he is afraid of Allah, he gets closer to Him.",
+         author: "Hazrat Ali Ibn Abu-Talib A.S" },
+    { 
+        quote: "Dislike in yourself what you dislike in others.",
+        author: "Hazrat Ali Ibn Abu-Talib A.S" }
+];
+
+
+
+const authorText = document.getElementById("author");
+const copyBtn = document.getElementById("copy-btn");
+
+let currentQuote = {};
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+function generateQuote() {
+    const textEl = document.getElementById("text");
+    const authorEl = document.getElementById("author");
+
+    textEl.classList.add("fade-out");
+
+    setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        currentQuote = quotes[randomIndex];
+
+        textEl.textContent = currentQuote.quote;
+        authorEl.textContent = `— ${currentQuote.author}`;
+        
+
+        textEl.classList.remove("fade-out");
+
+        updateFavoriteButton();
+    }, 400);
+}
+
+function copyToClipboard() {
+    const text = `"${currentQuote.quote}" — ${currentQuote.author}`;
+
+    navigator.clipboard.writeText(text)
+        .then(() => {
+            copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+
+            setTimeout(() => {
+                copyBtn.innerHTML = '<i class="fa-solid fa-copy"></i> Copy';
+            }, 2000);
+        })
+        .catch(err => console.error(err));
+}
+
+function shareOnTwitter() {
+    const text = encodeURIComponent(`"${currentQuote.quote}" — ${currentQuote.author}`);
+
+    window.open(`https://twitter.com/intent/tweet?text=${text}`, "_blank");
+}
+
+function toggleFavorite() {
+    const exists = favorites.some(item => item.quote === currentQuote.quote);
+
+    if (!exists) {
+        favorites.push(currentQuote);
+    } else {
+        favorites = favorites.filter(item => item.quote !== currentQuote.quote);
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    displayFavorites();
+    updateFavoriteButton();
+}
+
+function displayFavorites() {
+    const list = document.getElementById("favorites-list");
+    list.innerHTML = "";
+
+    favorites.forEach(item => {
+        list.innerHTML += `
+            <div class="favorite-item">
+                <p>"${item.quote}"</p>
+                <small>— ${item.author}</small>
+            </div>
+        `;
+    });
+}
+
+function updateFavoriteButton() {
+    const btn = document.getElementById("favorite-btn");
+
+    const exists = favorites.some(item => item.quote === currentQuote.quote);
+
+    btn.innerHTML = exists
+        ? '<i class="fa-solid fa-heart"></i> Favorited'
+        : '<i class="fa-regular fa-heart"></i> Favorite';
+}
+
+generateQuote();
+displayFavorites();
+
+setInterval(generateQuote, 5000);
+
+</script>
+
+</body>
+</html>
