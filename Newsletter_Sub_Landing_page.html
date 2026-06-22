@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter Landing Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #131c2e 0%, #080c14 100%);
+            color: #fff;
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Full Width Edge-to-Edge Container */
+        .Newsletter-landing-page-Container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 5%;
+            /* 10% padding keeping elements neat on big screens */
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            width: 100%;
+
+        }
+
+        .Newsletter-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Brand Logo Image Styling */
+        .brand-logo-img {
+            height: 40px;
+            /* Adjust height based on your logo design */
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: #edeff1;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            font-size: 20px;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            color: #f7f3f3;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            size: 60px;
+            transition: transform 0.2s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Full Width Hero Layout --- */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 80px;
+            align-items: center;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        .content-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-heading {
+            font-size: 4rem;
+            /* Prominent typography for widescreen */
+            font-weight: 500;
+            line-height: 1.;
+            margin-bottom: 24px;
+            margin-right: 120px;
+        }
+
+        .highlighted-text {
+            color: #4780f3;
+            font-size: 50px;
+        }
+
+        .hero-description {
+            color: #a0aec0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        /* Pill-shaped UI Forms components */
+        .subscription-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 400px;
+            margin-bottom: 40px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 28px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            background-color: #ffffff;
+            color: #1a202c;
+            font-size: 1rem;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input::placeholder {
+            color: #a0aec0;
+        }
+
+        .input-group input:focus {
+            border-color: #1a73e8;
+            box-shadow: 0 0 12px rgba(26, 115, 232, 0.4);
+        }
+
+        /* Call-to-Action Blue Gradient Button */
+        .send-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100px;
+            padding: 16px 40px;
+            background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+            color: #ece4e4;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 200;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 114, 255, 0.5);
+        }
+
+        .arrow-icon {
+            transition: transform 0.2s ease;
+        }
+
+        .send-btn:hover .arrow-icon {
+            transform: translateX(3px);
+        }
+
+        .hero-footer {
+            margin-top: 20px;
+        }
+
+        .site-url {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .site-url:hover {
+            color: #a0aec0;
+        }
+
+        /* --- Visual Graphic Side --- */
+        .visual-column {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .organic-wrapper-border {
+            position: relative;
+            padding: 8px;
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+            width: 100%;
+            max-width: 500px;
+            /* Scaled up layout size */
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .organic-shape-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blue-accent-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 198, 255, 0.2) 0%, rgba(0, 114, 255, 0.7) 100%);
+            mix-blend-mode: color-burn;
+            pointer-events: none;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #00c6ff;
+            width: 18px;
+            border-radius: 4px;
+        }
+
+        /* --- Responsive Viewports --- */
+        @media (max-width: 992px) {
+            .Newsletter-landing-page-Container {
+                padding: 30px 24px;
+            }
+
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                text-align: center;
+            }
+
+            .content-column {
+                align-items: center;
+            }
+
+            .hero-heading {
+                font-size: 2.8rem;
+            }
+
+            .hero-description {
+                max-width: 100%;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 24px;
+                margin-bottom: 40px;
+            }
+
+            .brand-logo-img {
+                height: 32px;
+                /* Slightly smaller logo on mobile screens */
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .organic-wrapper-border {
+                max-width: 360px;
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="Newsletter-landing-page-Container">
+        <header class="navbar">
+            <div class="Newsletter-logo">
+                <!-- Change the src URL below to point to your actual image file -->
+                <img src="https://graphicsfamily.com/wp-content/uploads/2020/10/logo-graphicsfamily-retina.png"
+                    alt="Brand Logo" class="brand-logo-img">
+            </div>
+            <nav class="nav-links">
+                <a href="#">HOME</a>
+                <a href="#">SERVICES</a>
+                <a href="#">CONTACT</a>
+                <a href="#">ABOUT</a>
+                <a href="#">FAQ</a>
+                <button class="search-btn" aria-label="Search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </nav>
+        </header>
+
+        <main class="hero-section">
+            <section class="content-column">
+                <h1 class="hero-heading">
+                    Subscribe Now <br><span class="highlighted-text">to Our Newsletter</span>
+                </h1>
+                <p class="hero-description">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt sit at
+                    earum quo provident ducimus, nulla iste sequi. Neque reprehenderit corporis aut, deleniti tenetur
+                    nisi sed aliquam eius culpa repellendus!
+                </p>
+                <form id="Subscribeform" class="subscription-form" novalidate>
+                    <div class="input-group">
+                        <input type="text" id="Username" placeholder="Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="useremail" placeholder="Email" required>
+                    </div>
+                    <button type="submit" class="send-btn">
+                        <span>Send</span>
+                        <svg class="arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                                <i class="fa-solid fa-play"></i>
+
+                        </svg>
+                    </button>
+                </form>
+                <footer class="hero-footer">
+                    <a href="https://www.graphicsfamily.com" target="_blank" class="site-url">www.graphicsfamily.com</a>
+                </footer>
+            </section>
+
+            <section class="visual-column">
+                <div class="organic-wrapper-border">
+                    <div class="organic-shape-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Hamid_Mir_in_2026.jpg/960px-Hamid_Mir_in_2026.jpg"
+                            alt="Creative Professional Workspace" class="hero-image">
+                        <div class="blue-accent-gradient"></div>
+                    </div>
+                </div>
+
+                <div class="carousel-indicators">
+                    <span class="dot active"></span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const subscribeForm = document.getElementById('Subscribeform');
+            const userNameInput = document.getElementById('Username');
+            const userEmailInput = document.getElementById('useremail');
+
+            subscribeForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                const nameValue = userNameInput.value.trim();
+                const emailValue = userEmailInput.value.trim();
+
+                if (nameValue === "" || emailValue === "") {
+                    alert("Please fill in all missing fields before submitting.");
+                } else {
+                    alert("Thank you for subscribing!");
+                    subscribeForm.reset();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
